@@ -9,7 +9,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @Slf4j
+@Tag(name = "Registro", description = "Endpoint para registro de usuarios y envio de correo")
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -31,6 +35,7 @@ public class RegistroController {
      * "usuario": "jperez"
      * }
      */
+    @Operation(summary = "Registrar usuario", description = "Registra un usuario y envia correo de bienvenida con plantilla HTML")
     @PostMapping("/registro")
     public ResponseEntity<RespuestaDTO> registrarUsuario(@RequestBody RegistroRequestDTO dto) {
 
@@ -56,6 +61,7 @@ public class RegistroController {
      * GET /api/ping
      * Endpoint de prueba rápida para verificar que el servidor está activo.
      */
+    @Operation(summary = "Ping", description = "Verifica que el servidor este activo")
     @GetMapping("/ping")
     public ResponseEntity<RespuestaDTO> ping() {
         return ResponseEntity.ok(new RespuestaDTO(true, "Servidor activo ✓"));
