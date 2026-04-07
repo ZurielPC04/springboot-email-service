@@ -1,0 +1,5 @@
+com\practica\emailservice\dto\RespuestaDTO.class
+com\practica\emailservice\EmailServiceApplication.class
+com\practica\emailservice\service\EmailService.class
+com\practica\emailservice\controller\RegistroController.class
+com\practica\emailservice\dto\RegistroRequestDTO.class
